@@ -1,0 +1,96 @@
+    <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>実務ロジック・マスター</title>
+    <style>
+        /* CSS　ボックスモデルの練習*/
+        .container{
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 2px solid #333;/*境界線*/
+            border-radius: 10px;
+            background-color: white;
+        }
+
+        /*リストの見た目を整える*/
+        ul{
+            padding: 0;
+            list-style: none;/*箇条書きの点を消す*/
+        }
+        li {
+            background: #eee;
+            margin-bottom: 5px;
+            padding: 10px;
+            border-left: 5px 
+            solid #4a90e2;
+        }
+        /*警告メッセージ用のスタイル*/
+        .error{color: red; font-weight: bold;}
+        /*完了メッセージ用のスタイル*/
+        .success{color: blue; font-weight: bold;}
+        /*5の倍数用のスタイル(CSSで準備しておく)*/
+        .highlight{background-color:  #fff9c4;border-left-color: #fbc02d; font-weight: bold;}
+    </style>
+</head>
+<body style="background-color: #f5f5f5;">
+
+    <div class="container">
+        <h1>実務データ・プロセッサー</h1>
+        <p>1~100までの数値を入力してください(5の倍数は強調されます)</p>
+
+        <input type="number" id="targetNumber" placeholder="数字を入力">
+        <button id="runBtn">ロジック実行</button>
+
+        <p id="statusMessage"></p>
+
+        <ul id="dataList"></ul>
+    </div>
+
+    <script>
+        const runBtn = document.getElementById('runBtn');
+        const dataList = document.getElementById('dataList');
+        const statusMessage =  document.getElementById('statusMessage');
+
+        runBtn.addEventListener('click',()=>{
+            const num =Number(document.getElementById('targetNumber').value);
+
+            //1.初期化(リセット)
+            dataList.innerHTML = "";
+            statusMessage.textContent="";
+            statusMessage.className="";
+
+            //2.【ガード節】入力値の妥当性をチェック
+            //||は「または」という意味
+            if(num<=0||num>100){
+                statusMessage.textContent = "⚠️ 1から100の数字を入力してください。";
+                statusMessage.className = "error";
+                return; // ここで処理を終了させる（これ以降のfor文に行かせない）
+            }
+
+            //Javascript: 繰り返し処理(for文)
+            //iが1から始まり，numに到達するまで1ずつ増えながら繰り返す
+            for ( let i= 1; i<=num; i++){
+                //新しいリスト項目(liタグ)を作成する
+                const li = document.createElement('li');
+                li.textContent =  "データ No. " + i + "を正常に処理しました";
+
+            //4. 【条件分岐】5の倍数かどうか判定
+            //％５は「５で割ったあまり」の計算
+            if(i%5===0){
+                li.classList.add('highlight');//cssのハイライト
+                li.textContent +="⭐ (重要データ)";
+                }
+    
+                //HTMLのulタグの中に作ったliを追加する
+                dataList.appendChild(li);
+            }
+            //5.完了通知
+            statusMessage.textContent="✅ 全て（" + num + "件）の処理が完了しました。";
+            statusMessage.className = "success";
+        });
+        
+    </script>
+</body>
+</html>
